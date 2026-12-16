@@ -109,7 +109,7 @@ struct CardsView: View {
             }
             Button("取消", role: .cancel) { deleteTarget = nil }
         } message: {
-            Text("余额、流量、保号日期和布线备忘都会一起删掉，不能恢复。")
+            Text("余额、流量、保号日期和绑定备忘都会一起删掉，不能恢复。")
         }
     }
 
