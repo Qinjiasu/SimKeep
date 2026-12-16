@@ -56,17 +56,17 @@ struct CardEditorView: View {
 
                     HStack(alignment: .top, spacing: 10) {
                         currencyField
-                        moneyField(title: "当前话费余额", text: $balance, placeholder: "0.00")
+                        moneyInput(title: "当前话费余额", text: $balance)
                     }
 
                     HStack(alignment: .top, spacing: 10) {
-                        numberField(title: "剩余流量（GB）", text: $dataLeft)
-                        numberField(title: "套餐总量（GB）", text: $dataTotal, placeholder: "0 = 不设总量")
+                        numberInput(title: "剩余流量（GB）", text: $dataLeft)
+                        numberInput(title: "套餐总量（GB）", text: $dataTotal, placeholder: "0 = 不设总量")
                     }
 
                     HStack(alignment: .top, spacing: 10) {
-                        moneyField(title: "月租 / 保号费", text: $monthlyFee, placeholder: "0.00")
-                        moneyField(title: "低余额警戒线", text: $threshold, placeholder: "10.00")
+                        moneyInput(title: "月租 / 保号费", text: $monthlyFee)
+                        moneyInput(title: "低余额警戒线", text: $threshold)
                     }
 
                     keepAliveField
@@ -324,10 +324,10 @@ struct CardEditorView: View {
         }
     }
 
-    private func moneyField(title: String, text: Binding<String>, placeholder: String = "0.00") -> some View {
+    private func moneyInput(title: String, text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             fieldLabel("\(title)（\(currency.symbol)）")
-            TextField(placeholder, text: text)
+            TextField("0.00", text: text)
                 .keyboardType(.decimalPad)
                 .font(Theme.mono(15, weight: .semibold))
                 .padding(.horizontal, 12)
@@ -337,7 +337,7 @@ struct CardEditorView: View {
         }
     }
 
-    private func numberField(title: String, text: Binding<String>, placeholder: String = "0") -> some View {
+    private func numberInput(title: String, text: Binding<String>, placeholder: String = "0") -> some View {
         VStack(alignment: .leading, spacing: 5) {
             fieldLabel(title)
             TextField(placeholder, text: text)
