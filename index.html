@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SimKeep · 多号在网与话费流量管家：话费余额、剩余流量、月租保号日一屏看清，本地提醒，不采集银行卡。">
+  <title>SimKeep · 多号在网与话费流量管家</title>
+  <style>
+    :root { --ink:#0E211D; --ink2:#3C534C; --muted:#6E847D; --teal:#0B7A66; --teal2:#0E9C82; --teal-soft:#E2F1ED; --gold:#98701A; --line:#D4E0DB; --paper:#EDF3F1; --card:#FFFFFF; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif; line-height:1.7; max-width:720px; margin:0 auto; padding:38px 20px 60px; color:var(--ink); background:var(--paper); }
+    h1 { font-size:33px; font-weight:800; margin:0 0 6px; letter-spacing:.2px; }
+    .sub { color:var(--muted); font-size:15px; margin:0 0 22px; }
+    .badge { display:inline-block; background:var(--teal-soft); color:var(--teal); border-radius:999px; padding:4px 11px; font-size:12px; font-weight:700; margin-bottom:14px; letter-spacing:.4px; }
+    a.card { display:block; text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:17px 19px; margin-bottom:13px; color:var(--ink); }
+    a.card strong { display:block; font-size:16.5px; margin-bottom:3px; }
+    a.card span { font-size:13.5px; color:var(--muted); }
+    ul.features { padding-left:18px; font-size:14.5px; color:var(--ink2); }
+    ul.features li { margin:7px 0; }
+    .note { font-size:13px; color:var(--muted); border-left:3px solid var(--teal); padding:2px 0 2px 12px; margin:22px 0; }
+    .row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin:22px 0; }
+    .tile { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+    .tile b { display:block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:16px; }
+    .tile span { font-size:12px; color:var(--muted); }
+    footer { margin-top:30px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:16px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    footer a { color:var(--gold); text-decoration:none; font-weight:600; }
+    @media (prefers-color-scheme: dark) {
+      body { background:#08120F; color:#E8F3EE; --muted:#8AA198; --ink2:#B6CCC4; --line:#263A34; --card:#12211D; --teal-soft:#16342D; }
+      a.card { background:#12211D; color:#E8F3EE; }
+      .tile { background:#12211D; }
+      .badge { background:#16342D; color:#54D2B4; }
+    }
+  </style>
+</head>
+<body>
+  <span class="badge">iOS 17+ · 纯本地 · 无账号</span>
+  <h1>SimKeep</h1>
+  <p class="sub">多号在网与话费流量管家：几张卡的话费余额、剩余流量、月租与保号日，一屏看清。</p>
+
+  <ul class="features">
+    <li><strong>号码总览</strong>：总剩余话费、需关注张数、剩余流量合计，分币种各算各的。</li>
+    <li><strong>一张卡一张卡面</strong>：余额与警戒线、流量进度条、月租与下次扣费 / 保号日、绑定用途备忘。</li>
+    <li><strong>查余额只走官方</strong>：国内卡一键预填运营商查询短信（YE / CXHF / 102 …）或拨热线，港澳卡指路官方 App 与官网。</li>
+    <li><strong>充值不碰钱</strong>：只把号码复制给你，由你在微信 / 支付宝的官方页面付款。</li>
+    <li><strong>本地提醒（Pro）</strong>：保号日前 3 天、1 天与当天各提醒一次；余额低于警戒线次日上午提醒。</li>
+    <li><strong>CSV 导出（Pro）</strong>：带 BOM 的 UTF-8，Excel / Numbers 双击就开。</li>
+  </ul>
+
+  <div class="row">
+    <div class="tile"><b>9 家</b><span>移动 / 联通 / 电信 / 广电 / CMHK / CSL / 3HK / 其他</span></div>
+    <div class="tile"><b>2 张免费</b><span>Pro 不限张数</span></div>
+    <div class="tile"><b>¥8.00 / $0.99</b><span>一次性买断，终身使用</span></div>
+  </div>
+
+  <div class="note">SimKeep 不代充值、不连接运营商系统，也不采集银行卡、信用卡、支付密码或运营商服务密码。它只是一本存在你 iPhone 上的号码台账。</div>
+
+  <a class="card" href="privacy-policy.html">
+    <strong>隐私政策</strong>
+    <span>SimKeep 处理（以及完全不处理）哪些数据</span>
+  </a>
+  <a class="card" href="support.html">
+    <strong>技术支持</strong>
+    <span>常见问题、联系方式与退款说明</span>
+  </a>
+  <a class="card" href="https://x.com/Qgg1688">
+    <strong>𝕏 @Qgg1688</strong>
+    <span>开发者的 X，更新与新应用都在这里</span>
+  </a>
+
+  <footer>
+    <span>© 2026 xiangqin cao · SimKeep 1.0.0</span>
+    <a href="https://x.com/Qgg1688">𝕏 @Qgg1688</a>
+  </footer>
+</body>
+</html>
