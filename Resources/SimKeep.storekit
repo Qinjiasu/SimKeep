@@ -1,0 +1,43 @@
+{
+  "identifier" : "SK7Q4M2P",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : true,
+      "internalID" : "4720015866",
+      "localizations" : [
+        {
+          "description" : "解锁不限数量的号码、低余额与保号临期本地提醒，以及号码台账 CSV 导出",
+          "displayName" : "SimKeep Pro 终身版",
+          "locale" : "zh_CN"
+        },
+        {
+          "description" : "Unlock unlimited SIMs, low-balance and keep-alive reminders, and CSV export",
+          "displayName" : "SimKeep Pro Lifetime",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.qgg.simkeep.pro.lifetime",
+      "referenceName" : "SimKeep Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "zh_CN",
+    "_storefront" : "CHN",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

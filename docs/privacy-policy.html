@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimKeep 隐私政策 · Privacy Policy</title>
+  <style>
+    :root { --ink:#0E211D; --ink2:#3C534C; --muted:#6E847D; --teal:#0B7A66; --line:#D4E0DB; --paper:#EDF3F1; --card:#FFFFFF; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif; line-height:1.75; max-width:720px; margin:0 auto; padding:38px 20px 60px; color:var(--ink); background:var(--paper); }
+    h1 { font-size:28px; font-weight:800; margin:0 0 4px; }
+    h2 { font-size:18px; font-weight:700; margin:26px 0 8px; }
+    p, li { font-size:14.5px; color:var(--ink2); }
+    .meta { color:var(--muted); font-size:13px; margin-bottom:20px; }
+    .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:18px 0; }
+    .box strong { color:var(--teal); }
+    ul { padding-left:20px; }
+    a { color:var(--teal); }
+    footer { margin-top:30px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; }
+    @media (prefers-color-scheme: dark) {
+      body { background:#08120F; color:#E8F3EE; --ink2:#B6CCC4; --muted:#8AA198; --line:#263A34; --card:#12211D; }
+      .box { background:#12211D; }
+    }
+  </style>
+</head>
+<body>
+  <h1>SimKeep 隐私政策</h1>
+  <p class="meta">生效日期：2026 年 12 月 16 日 · 适用版本：SimKeep 1.0.0 及以后 · 开发者：xiangqin cao</p>
+
+  <div class="box">
+    <p><strong>一句话版本：</strong>SimKeep 把号码、话费、流量和日期只存在你这台 iPhone 上，不联网上传；它不采集、也不存储任何银行卡、信用卡、支付密码或运营商服务密码。</p>
+  </div>
+
+  <h2>1. 我们收集哪些信息</h2>
+  <p>SimKeep 没有账号体系、没有服务器、没有分析 SDK。App 不会向我们或任何第三方发送数据。你输入的内容（备注标签、手机号码、话费余额、剩余流量、套餐总量、月租、下次扣费 / 保号日、低余额警戒线、绑定用途备忘）只写入本机的 <code>UserDefaults</code>。</p>
+
+  <h2>2. 我们完全不收集的信息</h2>
+  <ul>
+    <li>银行卡号、信用卡号、有效期、CVV、支付密码、支付验证码；</li>
+    <li>运营商服务密码、短信验证码、身份证号；</li>
+    <li>通讯录、通话记录、短信内容、照片、精确位置；</li>
+    <li>设备广告标识符（IDFA）、崩溃日志与使用统计。</li>
+  </ul>
+  <p>App 里根本没有填写这些字段的地方；充值在微信 / 支付宝的官方页面完成，SimKeep 不参与收付款。</p>
+
+  <h2>3. 系统权限</h2>
+  <p>SimKeep 只请求一个权限：<strong>通知</strong>（Pro 的保号临期与低余额提醒）。通知由 iOS 的 <code>UNUserNotificationCenter</code> 在本机排定，不经过任何服务器。拒绝通知不影响其他功能。</p>
+  <p>查询话费时，App 会通过系统打开短信、拨号或浏览器——收件人、指令和网址都写在界面上，由你确认后才发出；SimKeep 不读取运营商回复的短信。</p>
+
+  <h2>4. 何时会离开本机</h2>
+  <ul>
+    <li>你点「发这条短信」「拨热线」时，系统会打开短信或电话 App；</li>
+    <li>你点「复制号码 / 复制指令」时，内容进入系统剪贴板；</li>
+    <li>你点「打开官网」、隐私政策、支持页或 𝕏 链接时，系统会打开浏览器；</li>
+    <li>你在设置里导出 CSV 时，文件写到 App 的临时目录，再由你选择分享给谁。</li>
+  </ul>
+  <p>以上动作都由你亲手触发，SimKeep 自己不发起网络请求。</p>
+
+  <h2>5. 内购</h2>
+  <p>SimKeep Pro 是一枚 <strong>¥8.00 / $0.99 的非消耗型内购（终身版，一次买断）</strong>，由 Apple 的 App Store 处理付款与收据。我们看不到你的支付方式，也拿不到银行卡信息。购买状态由 StoreKit 在本机校验。</p>
+
+  <h2>6. 数据删除</h2>
+  <p>删除某个号码：号码卡底部「删除」。清空全部：设置 →「清空所有号码」。卸载 App 会删除本机全部数据。因为没有服务器副本，我们无法、也不会代为恢复。</p>
+
+  <h2>7. 儿童</h2>
+  <p>SimKeep 不面向 13 岁以下儿童，也不收集任何年龄或身份信息。</p>
+
+  <h2>8. 政策变更</h2>
+  <p>若未来版本改变数据处理方式（例如加入 iCloud 同步），本页会先更新并写清变更点与生效日期。</p>
+
+  <h2>9. 联系方式</h2>
+  <p>开发者：xiangqin cao · 邮箱：<a href="mailto:gegesuiyuan@gmail.com">gegesuiyuan@gmail.com</a> · 𝕏：<a href="https://x.com/Qgg1688">@Qgg1688</a></p>
+
+  <footer>© 2026 xiangqin cao · <a href="index.html">返回首页</a> · <a href="support.html">技术支持</a></footer>
+</body>
+</html>
