@@ -57,6 +57,12 @@ open SimKeep.xcodeproj
 云端只做无签名编译验证（`CODE_SIGNING_ALLOWED=NO`），签名与上传走
 `ios-apps/ValuesCalc/scripts/release_all.sh` 那条统一链路。
 
+## 出厂标配：白天 / 晚上 · 自愿分享（2026-12-17）
+
+- **白天 / 晚上**：主页顶栏右上角一颗 ☀️ / 🌙 一键切换（亮着显示月亮，暗着显示太阳）；设置页「外观」另有「跟随系统 / 白天 / 晚上」三段选择。选择记在本机 `UserDefaults`（`simkeep.appearance`），根视图用 `.preferredColorScheme` 落地，弹层通过 `appAppearance()` 同步。
+- **分享**：设置页「推荐给朋友」调系统分享面板，带一句亮点、官网与 `𝕏 @Qgg1688`；新增号码或记一笔后，主页递上一张可关掉的分享卡（`Invite.afterSavingCard`，最多每 3 天露面一次）。
+- **审核红线**：分享纯自愿，不做「分享才能解锁次数 / 功能」的诱导，额度与提醒都与分享无关。
+
 ## 数据与隐私
 
 号码台账写在 `UserDefaults`（key `simkeep.cards.v1`）里，只在本机；卸载即删除。

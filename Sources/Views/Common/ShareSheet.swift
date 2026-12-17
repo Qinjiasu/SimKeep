@@ -19,6 +19,22 @@ struct ShareSheet: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
 
+/// 一段文字（偶尔配一张图）交给系统分享面板：发微信、发短信、发邮件都由用户自己选。
+struct ShareItems: Identifiable {
+    let id = UUID()
+    let items: [Any]
+}
+
+struct ActivityShareSheet: UIViewControllerRepresentable {
+    let items: [Any]
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: items, applicationActivities: nil)
+    }
+
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
+}
+
 /// 一个要在应用内 Safari 打开的网址。
 struct SafariTarget: Identifiable {
     let id = UUID()
@@ -33,7 +49,9 @@ struct SafariView: UIViewControllerRepresentable {
         configuration.entersReaderIfAvailable = false
         configuration.barCollapsingEnabled = true
         let controller = SFSafariViewController(url: url, configuration: configuration)
-        controller.preferredControlTintColor = UIColor(hex: "0B7A66")
+        controller.preferredControlTintColor = UIColor { traits in
+            UIColor(hex: traits.userInterfaceStyle == .dark ? "54D2B4" : "0B7A66")
+        }
         controller.dismissButtonStyle = .close
         return controller
     }

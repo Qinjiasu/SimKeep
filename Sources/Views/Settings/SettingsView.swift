@@ -13,6 +13,7 @@ struct SettingsView: View {
     @State private var showClearConfirm = false
     @State private var safariTarget: SafariTarget?
     @State private var sharePayload: SharePayload?
+    @State private var shareItems: ShareItems?
     @State private var exportError: String?
 
     private var isPro: Bool { storeManager.isPro }
@@ -31,6 +32,7 @@ struct SettingsView: View {
                         .listRowSeparator(.hidden)
                 }
 
+                appearanceSection
                 reminderSection
                 exportSection
                 dataSection
@@ -57,6 +59,7 @@ struct SettingsView: View {
             .navigationTitle("设置")
             .sheet(isPresented: $showPaywall) {
                 ProPaywallView(reason: "解锁不限号码、本地提醒与 CSV 导出")
+                    .appAppearance()
             }
             .sheet(item: $safariTarget) { target in
                 SafariView(url: target.url)
@@ -64,6 +67,10 @@ struct SettingsView: View {
             }
             .sheet(item: $sharePayload) { payload in
                 ShareSheet(url: payload.url)
+            }
+            .sheet(item: $shareItems) { payload in
+                ActivityShareSheet(items: payload.items)
+                    .appAppearance()
             }
             .alert("恢复示例号码？", isPresented: $showRestoreConfirm) {
                 Button("恢复", role: .destructive) { store.restoreDemo() }
@@ -170,6 +177,19 @@ struct SettingsView: View {
         .overlay(
             RoundedRectangle(cornerRadius: 16).stroke(Theme.proGold.opacity(0.3), lineWidth: 1)
         )
+    }
+
+    // MARK: - 外观
+
+    private var appearanceSection: some View {
+        Section {
+            AppearancePicker()
+                .padding(.vertical, 2)
+        } header: {
+            Text("外观")
+        } footer: {
+            Text("「白天 / 晚上」是手动切的，不跟着手机变；选「跟随系统」就按 iPhone 的深色模式走。顶栏右上角那颗 ☀️ / 🌙 也能一键换。")
+        }
     }
 
     // MARK: - 提醒
@@ -296,6 +316,20 @@ struct SettingsView: View {
     private var contactSection: some View {
         Section {
             Button {
+                shareItems = ShareItems(items: [Invite.message])
+            } label: {
+                HStack(spacing: 6) {
+                    Label("推荐给朋友", systemImage: "square.and.arrow.up")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(Theme.teal)
+                    Spacer(minLength: 6)
+                    Image(systemName: "arrow.up.right")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(Theme.teal.opacity(0.7))
+                }
+            }
+
+            Button {
                 openSafari(AppLinks.xProfile)
             } label: {
                 HStack {
@@ -343,7 +377,7 @@ struct SettingsView: View {
         } header: {
             Text("联系与支持")
         } footer: {
-            Text("© 2026 xiangqin cao")
+            Text("分享是自愿的：不分享也照旧能用全部功能，额度与提醒都不会因此变化。\n© 2026 xiangqin cao")
         }
     }
 

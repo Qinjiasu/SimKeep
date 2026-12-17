@@ -7,6 +7,8 @@ struct CardsView: View {
     @EnvironmentObject private var storeManager: StoreManager
 
     @AppStorage("simkeep.tip.dismissed") private var tipDismissed = false
+    /// 分享卡上一次露面的时间：三天内不再打扰。
+    @AppStorage("simkeep.shareNudge.shownAt") private var shareNudgeShownAt: Double = 0
 
     @State private var filter: CardFilter = .all
     @State private var sheet: CardSheet?
@@ -15,6 +17,8 @@ struct CardsView: View {
     @State private var deleteTarget: SimCard?
     @State private var toastText: String?
     @State private var toastTask: Task<Void, Never>?
+    @State private var shareItems: ShareItems?
+    @State private var showShareNudge = false
 
     private var summary: SimSummary {
         store.summary()
@@ -31,14 +35,21 @@ struct CardsView: View {
             ScrollView {
                 VStack(spacing: 13) {
                     AppHeader(title: "SimKeep", subtitle: "多号在网 · 话费流量管家") {
-                        ProChip(isPro: storeManager.isPro) {
-                            if !storeManager.isPro {
-                                openPaywall("解锁无限号码与本地提醒")
+                        HStack(spacing: 7) {
+                            ThemeToggleButton(size: 30, corner: 7)
+                            ProChip(isPro: storeManager.isPro) {
+                                if !storeManager.isPro {
+                                    openPaywall("解锁无限号码与本地提醒")
+                                }
                             }
                         }
                     }
 
                     SummaryCard(summary: summary)
+
+                    if showShareNudge {
+                        shareNudgeCard
+                    }
 
                     if !tipDismissed {
                         tipBar
@@ -83,19 +94,25 @@ struct CardsView: View {
         }
         .animation(.spring(response: 0.32, dampingFraction: 0.86), value: toastText)
         .sheet(item: $sheet) { item in
-            switch item {
-            case .editor(let card):
-                CardEditorView(card: card)
-            case .quick(let card):
-                QuickEntryView(card: card)
-            case .check(let card):
-                CheckBalanceView(card: card)
-            case .recharge(let card):
-                RechargeView(card: card)
-            }
+            sheetContent(item)
+                .appAppearance()
         }
         .sheet(isPresented: $showPaywall) {
             ProPaywallView(reason: paywallReason)
+                .appAppearance()
+        }
+        .sheet(item: $shareItems) { payload in
+            ActivityShareSheet(items: payload.items)
+                .appAppearance()
+        }
+        .onChange(of: store.lastSavedAt) { _, saved in
+            guard saved != nil else { return }
+            let now = Date().timeIntervalSince1970
+            guard now - shareNudgeShownAt > 3 * 86_400 else { return }
+            shareNudgeShownAt = now
+            withAnimation(.spring(response: 0.34, dampingFraction: 0.88)) {
+                showShareNudge = true
+            }
         }
         .alert("删除这个号码？",
                isPresented: Binding(get: { deleteTarget != nil },
@@ -114,6 +131,76 @@ struct CardsView: View {
     }
 
     // MARK: - 零件
+
+    /// 记完一笔之后递上来的分享卡：自愿转发，关掉也不会少任何功能。
+    private var shareNudgeCard: some View {
+        HStack(alignment: .top, spacing: 10) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 10).fill(Theme.tealSoft)
+                Image(systemName: "person.2.fill")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Theme.teal)
+            }
+            .frame(width: 34, height: 34)
+
+            VStack(alignment: .leading, spacing: 7) {
+                Text("一起管好几张卡，就不容易欠费")
+                    .font(.system(size: 13.5, weight: .bold))
+                    .foregroundStyle(Theme.ink)
+                Text("把这本多号台账分享给家人 / 朋友，谁都能少一次停机补号。")
+                    .font(.system(size: 11.5))
+                    .foregroundStyle(Theme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                HStack(spacing: 8) {
+                    Button {
+                        shareItems = ShareItems(items: [Invite.afterSavingCard])
+                        dismissShareNudge()
+                    } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: "square.and.arrow.up")
+                                .font(.system(size: 11, weight: .semibold))
+                            Text("分享给家人 / 朋友")
+                                .font(.system(size: 12, weight: .bold))
+                        }
+                        .foregroundStyle(Theme.paper)
+                        .padding(.horizontal, 11)
+                        .frame(height: 30)
+                        .background(RoundedRectangle(cornerRadius: 9).fill(Theme.teal))
+                    }
+                    .buttonStyle(.plain)
+
+                    Button {
+                        dismissShareNudge()
+                    } label: {
+                        Text("先不用")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(Theme.muted)
+                            .padding(.horizontal, 8)
+                            .frame(height: 30)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+
+            Spacer(minLength: 0)
+
+            Button {
+                dismissShareNudge()
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundStyle(Theme.muted)
+                    .frame(width: 22, height: 22)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("关掉这张分享卡")
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 15).fill(Theme.card))
+        .overlay(RoundedRectangle(cornerRadius: 15).stroke(Theme.teal.opacity(0.28), lineWidth: 1))
+    }
 
     private var tipBar: some View {
         HStack(spacing: 8) {
@@ -289,6 +376,26 @@ struct CardsView: View {
     }
 
     // MARK: - 动作
+
+    private func dismissShareNudge() {
+        withAnimation(.easeOut(duration: 0.2)) {
+            showShareNudge = false
+        }
+    }
+
+    @ViewBuilder
+    private func sheetContent(_ item: CardSheet) -> some View {
+        switch item {
+        case .editor(let card):
+            CardEditorView(card: card)
+        case .quick(let card):
+            QuickEntryView(card: card)
+        case .check(let card):
+            CheckBalanceView(card: card)
+        case .recharge(let card):
+            RechargeView(card: card)
+        }
+    }
 
     private func startNewCard() {
         if store.canAddCard(isPro: storeManager.isPro) {

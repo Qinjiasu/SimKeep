@@ -34,6 +34,9 @@ enum CardFilter: String, CaseIterable, Identifiable {
 final class CardStore: ObservableObject {
     @Published private(set) var cards: [SimCard] = []
 
+    /// 最近一次「新增号码 / 记一笔 / 改号码」的时间：主页用它决定要不要递上分享卡。
+    @Published private(set) var lastSavedAt: Date?
+
     private let defaults: UserDefaults
     private static let cardsKey = "simkeep.cards.v1"
 
@@ -105,12 +108,14 @@ final class CardStore: ObservableObject {
     func add(_ card: SimCard) {
         cards.append(card)
         persist()
+        lastSavedAt = Date()
     }
 
     func update(_ card: SimCard) {
         guard let index = cards.firstIndex(where: { $0.id == card.id }) else { return }
         cards[index] = card
         persist()
+        lastSavedAt = Date()
     }
 
     func delete(_ id: UUID) {
@@ -125,16 +130,19 @@ final class CardStore: ObservableObject {
         cards[index].dataLeftGB = (dataLeftGB * 10).rounded() / 10
         cards[index].updatedAt = Date()
         persist()
+        lastSavedAt = Date()
     }
 
     func clearAll() {
         cards = []
         persist()
+        lastSavedAt = nil
     }
 
     func restoreDemo() {
         cards = DemoCards.make()
         persist()
+        lastSavedAt = nil
     }
 
     // MARK: - 存档
