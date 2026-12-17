@@ -26,15 +26,20 @@ struct AlertsView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    AppHeader(title: "提醒", subtitle: "低余额 · 保号临期") {
-                        ProChip(isPro: isPro) {
-                            if !isPro { openPaywall("解锁本地提醒") }
-                        }
+            VStack(spacing: 0) {
+                AppHeader(title: "提醒", subtitle: "低余额 · 保号临期") {
+                    ProChip(isPro: isPro) {
+                        if !isPro { openPaywall("解锁本地提醒") }
                     }
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 6)
+                .padding(.bottom, 8)
+                .background(Theme.paper)
 
-                    notificationCard
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 14) {
+                        notificationCard
 
                     if store.cards.isEmpty {
                         emptyCard
@@ -58,6 +63,8 @@ struct AlertsView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 6)
                 .padding(.bottom, 30)
+            }
+            .clipped()
             }
             .background(Theme.paper.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)

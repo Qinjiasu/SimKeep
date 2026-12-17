@@ -105,7 +105,7 @@ struct CardEditorView: View {
                         }
                         .buttonStyle(.plain)
 
-                        if let card {
+                        if card != nil {
                             Button {
                                 showDeleteConfirm = true
                             } label: {

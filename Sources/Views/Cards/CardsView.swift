@@ -32,20 +32,25 @@ struct CardsView: View {
         ZStack(alignment: .bottom) {
             Theme.paper.ignoresSafeArea()
 
-            ScrollView {
-                VStack(spacing: 13) {
-                    AppHeader(title: "SimKeep", subtitle: "多号在网 · 话费流量管家") {
-                        HStack(spacing: 7) {
-                            ThemeToggleButton(size: 30, corner: 7)
-                            ProChip(isPro: storeManager.isPro) {
-                                if !storeManager.isPro {
-                                    openPaywall("解锁无限号码与本地提醒")
-                                }
+            VStack(spacing: 0) {
+                AppHeader(title: "SimKeep", subtitle: "多号在网 · 话费流量管家") {
+                    HStack(spacing: 7) {
+                        ThemeToggleButton(size: 30, corner: 7)
+                        ProChip(isPro: storeManager.isPro) {
+                            if !storeManager.isPro {
+                                openPaywall("解锁无限号码与本地提醒")
                             }
                         }
                     }
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 6)
+                .padding(.bottom, 8)
+                .background(Theme.paper)
 
-                    SummaryCard(summary: summary)
+                ScrollView {
+                    VStack(spacing: 13) {
+                        SummaryCard(summary: summary)
 
                     if showShareNudge {
                         shareNudgeCard
@@ -85,7 +90,9 @@ struct CardsView: View {
                 .padding(.top, 6)
                 .padding(.bottom, 100)
             }
+            .clipped()
             .scrollIndicators(.hidden)
+            }
 
             if let toastText {
                 HintToast(text: toastText, onClose: hideToast)
